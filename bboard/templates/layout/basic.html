@@ -2,28 +2,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>{% block title %}Main{% endblock %} :: billboard</title>
+    <meta charset="UTF-8">
+    <title>{% block title %}Main{% endblock %} :: Billboard</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-    <header>
-        <h1>Adverts</h1>
-    </header>
 
-    <nav>
-        <a href="{% url 'index' %}">Main</a>
-        <a href="{% url 'add' %}">Add</a>
 
-        {% for rubric in rubrics %}
-            <a href="{% url 'by_rubric' rubric.pk %}">{{ rubric.name }}</a>
-        {% endfor %}
-    </nav>
+<header class="bg-light text-center py-5 position-relative">
+    <img src="{% static 'bg.png' %}" alt="BG" style="position:absolute; left:0; top:0; height:100%;">
+    <h1 class="display-3 fw-bold">Adverts</h1>
+</header>
 
-    <section>
-        {% block content %}
-        {% endblock %}
-    </section>
+<div class="container-fluid">
+    <div class="row">
 
+
+        <nav class="col-md-2 bg-light pt-4">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Main</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'add' %}">Add</a></li>
+                {% for rubric in rubrics %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'by_rubric' rubric.pk %}">{{ rubric.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+
+        <main class="col-md-10 pt-4">
+            {% block content %}
+
+            {% endblock %}
+        </main>
+
+    </div>
+</div>
+
+<!-- Bootstrap JS через CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

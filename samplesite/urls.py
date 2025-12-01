@@ -22,4 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('', include('bboard.urls')),
+
+    path('accounts/', include('accounts.urls')),
 ]

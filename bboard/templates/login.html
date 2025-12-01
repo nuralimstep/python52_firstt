@@ -1,0 +1,22 @@
+{% extends "layout/basic.html" %}
+
+{% block content %}
+<h2>Log in</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.username.label_tag }}
+    {{ form.username }}
+
+    {{ form.password.label_tag }}
+    {{ form.password }}
+
+    <button type="submit">Enter</button>
+
+    {% if form.errors %}
+        <p style="color: red;">wrong username or password</p>
+    {% endif %}
+</form>
+
+{% endblock %}
